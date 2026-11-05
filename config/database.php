@@ -12,13 +12,19 @@
     $supabase_dbname   ="postgres";
     $supabase_password ="unicesmag@@";
 
-$local_conn = pg_connect("
+/*$local_conn = pg_connect("
     host= $local_host
     port= $local_port
     dbname= $local_dbname 
     user= $local_user
     password= $local_password
     ");
+    if(!$local_conn){
+        die("Error connection");
+    }else {
+        echo "conection succes";
+    }
+*/
 
     $supabase_conn = pg_connect("
     host= $supabase_host
@@ -28,12 +34,7 @@ $local_conn = pg_connect("
     password= $supabase_password
     ");
 
-    if(!$local_conn){
-        die("Error connection");
-    }else {
-        echo "conection succes";
-    }
-
+    
     if(!$supabase_conn){
         die("Error connection");
     }else {
