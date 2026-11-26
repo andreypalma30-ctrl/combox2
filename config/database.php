@@ -22,7 +22,7 @@
     if(!$local_conn){
         die("Error connection");
     }else {
-        echo "conection succes";
+        //echo "conection succes";
     }
 */
 
@@ -38,7 +38,7 @@
     if(!$supabase_conn){
         die("Error connection");
     }else {
-        echo "conection succes";
+        //echo "conection succes";
     }
 
 
