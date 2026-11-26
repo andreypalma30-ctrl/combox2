@@ -56,13 +56,6 @@ if ($_FILES['photo']['name'] != "") {
     }
 }
 
-// Si el usuario se editó a sí mismo, actualizar el nombre de la barra superior
-if ($_SESSION['user_id'] == $id) {
-    $_SESSION['email'] = $email;
-    $_SESSION['firstname'] = $firstname;
-    $_SESSION['lastname'] = $lastname;
-}
-
 // ---------- PARTE C: volver a la lista ----------
 echo "<script>alert('User updated successfully')</script>";
 header("refresh:0;url=users.php");
