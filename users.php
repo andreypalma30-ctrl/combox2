@@ -447,7 +447,6 @@ $res = pg_query($supabase_conn, $sql);
                     echo "<td>" . $row['email'] . "</td>";
                     echo "<td>" . $estado . "</td>";
                     echo "<td align='center'>";
-                    echo "<a href='view_user.php?id=" . $row['id'] . "' class='btn btn-info btn-circle btn-sm' title='Ver'><i class='fas fa-search'></i></a> ";
                     echo "<a href='edit_user.php?id=" . $row['id'] . "' class='btn btn-primary btn-circle btn-sm' title='Editar'><i class='fas fa-pen'></i></a> ";
                     if ($row['status'] == 'f') {
                         echo "<a href='delete_user.php?id=" . $row['id'] . "&action=Activate' class='btn btn-success btn-circle btn-sm' title='Activar'
