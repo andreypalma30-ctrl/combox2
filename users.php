@@ -6,8 +6,22 @@ if (!isset($_SESSION['email'])) {
 }
 require('config/database.php');
 
-$sql = "SELECT id, firstname, lastname, mobile_phone, email, photo_url, status
-        FROM users ORDER BY lastname ASC";
+// Filtro: todos, activos o inactivos
+$filtro = "all";
+if (isset($_GET['status'])) {
+    $filtro = $_GET['status'];
+}
+
+if ($filtro == "active") {
+    $sql = "SELECT id, firstname, lastname, mobile_phone, email, photo_url, status
+            FROM users WHERE status = true ORDER BY lastname ASC";
+} elseif ($filtro == "inactive") {
+    $sql = "SELECT id, firstname, lastname, mobile_phone, email, photo_url, status
+            FROM users WHERE status = false ORDER BY lastname ASC";
+} else {
+    $sql = "SELECT id, firstname, lastname, mobile_phone, email, photo_url, status
+            FROM users ORDER BY lastname ASC";
+}
 $res = pg_query($supabase_conn, $sql);
 
 ?>
@@ -384,7 +398,15 @@ $res = pg_query($supabase_conn, $sql);
 
 <div class="card shadow mb-4">
     <div class="card-header py-3">
-        <h6 class="m-0 font-weight-bold text-primary">Lista de usuarios</h6>
+        <form action="users.php" method="get" class="form-inline">
+            <h6 class="m-0 mr-3 font-weight-bold text-primary">Lista de usuarios</h6>
+            <select name="status" class="form-control form-control-sm mr-2">
+                <option value="all" <?php if ($filtro == "all") { echo "selected"; } ?>>Todos</option>
+                <option value="active" <?php if ($filtro == "active") { echo "selected"; } ?>>Activos</option>
+                <option value="inactive" <?php if ($filtro == "inactive") { echo "selected"; } ?>>Inactivos</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Filtrar</button>
+        </form>
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -425,6 +447,7 @@ $res = pg_query($supabase_conn, $sql);
                     echo "<td>" . $row['email'] . "</td>";
                     echo "<td>" . $estado . "</td>";
                     echo "<td align='center'>";
+                    echo "<a href='view_user.php?id=" . $row['id'] . "' class='btn btn-info btn-circle btn-sm' title='Ver'><i class='fas fa-search'></i></a> ";
                     echo "<a href='edit_user.php?id=" . $row['id'] . "' class='btn btn-primary btn-circle btn-sm' title='Editar'><i class='fas fa-pen'></i></a> ";
                     echo "<a href='delete_user.php?id=" . $row['id'] . "&action=Deactivate' class='btn btn-warning btn-circle btn-sm' title='Desactivar'
                           onclick=\"return confirm('Are you sure you want to deactivate this user?')\"><i class='fas fa-user-slash'></i></a> ";
